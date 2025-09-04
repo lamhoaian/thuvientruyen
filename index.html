@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư Viện Truyện - Lâm Hoài An</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f9;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #34495e;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    nav button:hover {
+      background: #1abc9c;
+    }
+    .container {
+      padding: 20px;
+    }
+    .genre {
+      display: none;
+    }
+    .genre.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    .book {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .book h3 {
+      margin: 0;
+      color: #2c3e50;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Thư Viện Truyện - Lâm Hoài An</h1>
+    <p>Giới thiệu các bộ truyện & tiểu thuyết đặc sắc</p>
+  </header>
+
+  <nav>
+    <button onclick="showGenre('fantasy')">Fantasy</button>
+    <button onclick="showGenre('sci-fi')">Sci-Fi</button>
+    <button onclick="showGenre('wuxia')">Võ hiệp</button>
+    <button onclick="showGenre('drama')">Drama</button>
+  </nav>
+
+  <div class="container">
+    <!-- Fantasy -->
+    <div id="fantasy" class="genre active">
+      <div class="book"><h3>Quỷ Bí Chi Chủ</h3><p>Tiểu thuyết huyền bí, trinh thám kết hợp fantasy.</p></div>
+      <div class="book"><h3>Kiếm Lai</h3><p>Tiểu thuyết tu tiên nổi tiếng của tác giả Phong Hỏa Hí Chư Hầu.</p></div>
+      <div class="book"><h3>Đấu Phá Thương Khung</h3><p>Huyền huyễn - hành trình tu luyện và phiêu lưu.</p></div>
+      <div class="book"><h3>Thợ Săn Tự Sát Cấp SSS</h3><p>Manhwa kịch tính, nhân vật chính mạnh mẽ.</p></div>
+    </div>
+
+    <!-- Sci-Fi -->
+    <div id="sci-fi" class="genre">
+      <div class="book"><h3>86 - Eighty Six</h3><p>Chiến tranh viễn tưởng, robot, chính trị và bi kịch.</p></div>
+      <div class="book"><h3>Re:Zero - Starting Life in Another World</h3><p>Isekai, nghịch cảnh và vòng lặp sinh tử.</p></div>
+      <div class="book"><h3>Code 8</h3><p>Tương lai với những con người có năng lực đặc biệt.</p></div>
+    </div>
+
+    <!-- Võ hiệp -->
+    <div id="wuxia" class="genre">
+      <div class="book"><h3>Họa Giang Hồ Chi Bất Lương Nhân</h3><p>Manhua võ hiệp đầy âm mưu và ân oán giang hồ.</p></div>
+      <div class="book"><h3>Thần Điêu Đại Hiệp</h3><p>Tác phẩm kinh điển của Kim Dung, chuyện tình Dương Quá - Tiểu Long Nữ.</p></div>
+    </div>
+
+    <!-- Drama -->
+    <div id="drama" class="genre">
+      <div class="book"><h3>Violet Evergarden</h3><p>Câu chuyện cảm động về chiến tranh, ký ức và tình cảm con người.</p></div>
+      <div class="book"><h3>Tớ Muốn Ăn Tụy Của Cậu</h3><p>Tiểu thuyết học đường đầy nước mắt.</p></div>
+      <div class="book"><h3>Đường Hầm Mùa Hạ, Lối Thoát Vĩnh Cửu</h3><p>Drama - giả tưởng, tình bạn và ký ức.</p></div>
+    </div>
+  </div>
+
+  <script>
+    function showGenre(id) {
+      document.querySelectorAll('.genre').forEach(g => g.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
